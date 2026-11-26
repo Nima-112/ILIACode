@@ -58,9 +58,9 @@ def surprises(modele, texte):
 if __name__ == "__main__":
     modele = sys.argv[1]
     jeu = json.load(open("jeu_test.json", encoding="utf-8"))
-    with ThreadPoolExecutor(len(jeu)) as lot:
-        sorties = list(lot.map(lambda d: demander(d["demande"], d["type"], modele), jeu))
-
+    with ThreadPoolExecutor(len(jeu)) as lot: #lot huma travailleur, hit endi 12 f jeu de donnees, yeani mhtaj 12 lot fhal batchqdr nkhdm hta b 32 fmrra whda
+        sorties = list(lot.map(lambda d: demander(d["demande"], d["type"], modele), jeu))#d dictionnaire 3 clee, hia li fiha l jeu
+#sorties [(reponse1,True),(reponse2,False),...], True ila jawb tsala b stop token, False ila jawb tsala b max tokens
     for d, (texte, arrete) in zip(jeu, sorties):
         print(f"--- {d['type']}, {'arrêt seul' if arrete else 'SANS ARRÊT'}\n{d['demande'][:70]}\n{texte[:300]}\n")
 
